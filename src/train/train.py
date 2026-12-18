@@ -93,5 +93,5 @@ class Train(BaseTrain):
             logger.info(f"Learning rate after epoch {epoch+1}: {optimizer.param_groups[0]['lr']:.6f}")
             torch.cuda.empty_cache()
 
-        self.model.load_state_dict(torch.load(f"{self.output_dir}/model.pth"))
+        self.model.load_state_dict(torch.load(f"{self.output_dir}/model.pth", weights_only=True))
         return self.model

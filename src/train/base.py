@@ -132,7 +132,7 @@ class BaseTrain:
             if not os.path.exists(model_path):
                 raise FileNotFoundError(f"Model path {model_path} does not exist.")
             logger.info(f"Loading model from {model_path}")
-            state_dict = torch.load(model_path, map_location=DEVICE)
+            state_dict = torch.load(model_path, map_location=DEVICE, weights_only=True)
             self.model.load_state_dict(state_dict)
             logger.info("Model loaded successfully.")
         if self.config.baseline_config:
@@ -256,7 +256,7 @@ class BaseTrain:
             if check_nan(list(model.parameters())) is not None:
                 logger.info ("Model parameters contain NaN or Inf values after backward pass.")
                 # restart from previous checkpoint
-                model.load_state_dict(torch.load(f"{self.output_dir}/model.pth"))
+                model.load_state_dict(torch.load(f"{self.output_dir}/model.pth", weights_only=True))
                 if optimizer is not None:
                     optimizer.state.clear()  # moments may also be NaN
                 # check if model parameters contain nan
