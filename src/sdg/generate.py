@@ -19,7 +19,7 @@ class Generate:
 
     def init_embedding_store(self, config:Config):
         print(f"Using cached LLM embeddings from folder: {config.cached_embedding_folder}, model: {config.llm}")
-        self.emb_store = torch.load(os.path.join(config.cached_embedding_folder, f'{config.llm}.pt'))
+        self.emb_store = torch.load(os.path.join(config.cached_embedding_folder, f'{config.llm}.pt'), weights_only=True)
         self.emb_dim = self.emb_store.shape[-1]
 
     def get_one_dataset(self, num_seqs, num_items) -> tuple[torch.Tensor, list[list[int]]]:
